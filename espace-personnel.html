@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon espace - LinkIdea</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #6c3483;
+      --secondary: #b388ff;
+      --tertiary: #e170ff;
+      --accent: #a29bfe;
+      --pastel: #f6edfa;
+      --indigo: #4b2067;
+      --light: #fff;
+      --dark: #2d133b;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--pastel), var(--light));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animation de fond dynamique */
+    .dynamic-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.15;
+    }
+
+    /* Effet de flottement */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    .floating {
+      animation: float 8s ease-in-out infinite;
+    }
+
+    /* Animation d'apparition */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    /* Effet de bulles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(179, 136, 255, 0.1);
+      z-index: -1;
+    }
+
+    /* Carte interactive */
+    .interactive-card {
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-5px) rotateX(5deg);
+      box-shadow: 0 20px 40px rgba(108, 52, 131, 0.2);
+    }
+
+    /* Effet néon pour les boutons */
+    .neon-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .neon-btn:hover {
+      box-shadow: 0 0 15px var(--tertiary);
+      transform: translateY(-2px);
+    }
+
+    /* Animation du header */
+    @keyframes headerSlide {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .header-animation {
+      animation: headerSlide 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Fond dynamique -->
+  <div class="dynamic-bg" id="dynamicBg"></div>
+
+  <!-- Header animé -->
+  <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 header-animation">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center">
+        <img src="images/LINKIDEA-COLOUR.png" alt="LinkIdea" class="h-10 floating">
+      </div>
+      <button id="logoutBtn" class="neon-btn flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-500 text-white px-4 py-2 rounded-full">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <!-- Profil avec animations -->
+      <div class="lg:col-span-1 space-y-6">
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden interactive-card fade-in" style="animation-delay: 0.1s">
+          <div class="p-6 text-center relative">
+            <div class="relative mx-auto w-32 h-32 rounded-full overflow-hidden border-4 border-purple-100 mb-4">
+              <img id="userAvatar" class="w-full h-full object-cover" alt="Avatar">
+              <button class="absolute bottom-0 right-0 bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition transform hover:rotate-12">
+                <i class="fas fa-camera"></i>
+              </button>
+            </div>
+            <h1 id="username" class="text-2xl font-bold text-gray-900 mb-1"></h1>
+            <p id="userEmail" class="text-gray-500"></p>
+            
+            <div class="flex justify-center gap-2 mt-4">
+              <span id="userRole" class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-medium"></span>
+              <span id="userDomain" class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistiques animées -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="stats-card fade-in" style="animation-delay: 0.2s">
+            <div class="text-4xl font-bold text-purple-600 mb-1" id="ideasCount">0</div>
+            <div class="text-sm text-gray-500">Idées</div>
+          </div>
+          <div class="stats-card fade-in" style="animation-delay: 0.3s">
+            <div class="text-4xl font-bold text-purple-600 mb-1" id="solutionsCount">0</div>
+            <div class="text-sm text-gray-500">Solutions</div>
+          </div>
+          <div class="stats-card fade-in" style="animation-delay: 0.4s">
+            <div class="text-4xl font-bold text-purple-600 mb-1" id="votesCount">0</div>
+            <div class="text-sm text-gray-500">Votes</div>
+          </div>
+          <div class="stats-card fade-in" style="animation-delay: 0.5s">
+            <div class="text-4xl font-bold text-purple-600 mb-1" id="projectsCount">0</div>
+            <div class="text-sm text-gray-500">Projets</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenu principal -->
+      <div class="lg:col-span-3">
+        <!-- Navigation animée -->
+        <div class="flex overflow-x-auto pb-2 mb-6 scrollbar-hide">
+          <div class="flex space-x-1 bg-white/50 backdrop-blur-md rounded-full p-1">
+            <button class="tab-btn active px-4 py-2 rounded-full font-medium transition-all" data-tab="ideas">
+              <i class="fas fa-lightbulb mr-2"></i> Mes idées
+            </button>
+            <button class="tab-btn px-4 py-2 rounded-full font-medium transition-all" data-tab="solutions">
+              <i class="fas fa-check-circle mr-2"></i> Solutions
+            </button>
+            <button class="tab-btn px-4 py-2 rounded-full font-medium transition-all" data-tab="projects">
+              <i class="fas fa-project-diagram mr-2"></i> Projets
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenu des onglets -->
+        <div class="tab-content active" id="ideas-tab">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Les idées seront ajoutées ici dynamiquement -->
+          </div>
+        </div>
+        
+        <div class="tab-content hidden" id="solutions-tab">
+          <!-- Contenu des solutions -->
+        </div>
+        
+        <div class="tab-content hidden" id="projects-tab">
+          <!-- Contenu des projets -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Script d'animation avancé -->
+  <script>
+    // 1. Initialisation des données
+    const userData = {
+      username: "Alex Dupont",
+      email: "alex.dupont@linkidea.com",
+      role: "Entrepreneur",
+      domain: "Technologie",
+      stats: {
+        ideas: 12,
+        solutions: 8,
+        votes: 145,
+        projects: 3
+      }
+    };
+
+    // 2. Effet de fond dynamique
+    function createDynamicBackground() {
+      const bg = document.getElementById('dynamicBg');
+      const colors = ['#6c3483', '#b388ff', '#e170ff'];
+      
+      // Créer un dégradé animé
+      bg.style.background = `linear-gradient(135deg, ${colors[0]}, ${colors[1]}, ${colors[2]})`;
+      bg.style.backgroundSize = '400% 400%';
+      
+      let angle = 0;
+      setInterval(() => {
+        angle = (angle + 0.5) % 360;
+        bg.style.backgroundPosition = `${angle}% ${angle}%`;
+      }, 50);
+    }
+
+    // 3. Effet de bulles aléatoires
+    function createBubbles() {
+      const container = document.body;
+      const bubbleCount = 15;
+      
+      for (let i = 0; i < bubbleCount; i++) {
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        
+        // Position et taille aléatoires
+        const size = Math.random() * 100 + 50;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${posX}%`;
+        bubble.style.top = `${posY}%`;
+        bubble.style.opacity = Math.random() * 0.2 + 0.05;
+        
+        // Animation de flottement
+        const duration = Math.random() * 20 + 10;
+        const delay = Math.random() * 5;
+        bubble.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+        
+        container.appendChild(bubble);
+      }
+    }
+
+    // 4. Animation des compteurs
+    function animateCounters() {
+      const counters = [
+        { element: 'ideasCount', target: userData.stats.ideas },
+        { element: 'solutionsCount', target: userData.stats.solutions },
+        { element: 'votesCount', target: userData.stats.votes },
+        { element: 'projectsCount', target: userData.stats.projects }
+      ];
+      
+      const duration = 2000; // 2 secondes
+      const steps = 50;
+      const stepTime = duration / steps;
+      
+      counters.forEach(counter => {
+        let current = 0;
+        const increment = counter.target / steps;
+        const element = document.getElementById(counter.element);
+        
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= counter.target) {
+            clearInterval(timer);
+            element.textContent = counter.target;
+          } else {
+            element.textContent = Math.floor(current);
+          }
+        }, stepTime);
+      });
+    }
+
+    // 5. Gestion des onglets
+    function setupTabs() {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const contents = document.querySelectorAll('.tab-content');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // Désactiver tous les onglets
+          tabs.forEach(t => t.classList.remove('active'));
+          contents.forEach(c => c.classList.add('hidden'));
+          
+          // Activer l'onglet cliqué
+          tab.classList.add('active');
+          const tabId = tab.getAttribute('data-tab');
+          document.getElementById(`${tabId}-tab`).classList.remove('hidden');
+          
+          // Animation de transition
+          tab.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            tab.style.transform = 'scale(1)';
+          }, 200);
+        });
+      });
+    }
+
+    // 6. Effet 3D sur les cartes
+    function setup3DCards() {
+      const cards = document.querySelectorAll('.interactive-card');
+      
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const angleX = (y - centerY) / 20;
+          const angleY = (centerX - x) / 20;
+          
+          card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+      });
+    }
+
+    // 7. Initialisation
+    document.addEventListener('DOMContentLoaded', () => {
+      // Remplir les données utilisateur
+      document.getElementById('username').textContent = userData.username;
+      document.getElementById('userEmail').textContent = userData.email;
+      document.getElementById('userRole').textContent = userData.role;
+      document.getElementById('userDomain').textContent = userData.domain;
+      document.getElementById('userAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.username)}&background=6c3483&color=fff`;
+      
+      // Initialiser les animations
+      createDynamicBackground();
+      createBubbles();
+      animateCounters();
+      setupTabs();
+      setup3DCards();
+      
+      // Déconnexion avec animation
+      document.getElementById('logoutBtn').addEventListener('click', function() {
+        this.innerHTML = '<i class="fas fa-spinner animate-spin"></i> Déconnexion...';
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>

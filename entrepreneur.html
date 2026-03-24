@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Entrepreneur | LinkIdea</title>
+  <meta name="description" content="Rejoignez la communauté d'entrepreneurs LinkIdea pour transformer les problèmes en opportunités et développer des solutions innovantes.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c3483;
+      --primary-light: #9c64b4;
+      --secondary: #b388ff;
+      --tertiary: #e170ff;
+      --accent: #a29bfe;
+      --pastel: #f6edfa;
+      --indigo: #4b2067;
+      --light: #fff;
+      --dark: #2d133b;
+      --gray: #6d6d6d;
+      --success: #6fcf97;
+      --background: var(--pastel);
+      --surface: var(--light);
+      --text-primary: var(--dark);
+      --text-secondary: var(--gray);
+      --border: #e0e0e0;
+      --card-shadow: 0px 4px 24px rgba(108, 52, 131, 0.12);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-light));
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Header */
+    .header {
+      background: var(--light);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo-img {
+      height: 50px;
+      transition: transform 0.3s ease;
+    }
+    
+    .logo:hover .logo-img {
+      transform: scale(1.05);
+    }
+    
+    .logo-text {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: var(--primary);
+      display: none;
+    }
+    
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50px;
+      padding: 0.6rem 1.2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(108,52,131,0.08);
+      border: 1px solid rgba(108,52,131,0.2);
+      transition: var(--transition);
+    }
+    
+    .search-bar:focus-within {
+      box-shadow: 0 6px 24px rgba(108,52,131,0.15);
+      border-color: var(--tertiary);
+    }
+    
+    .search-bar i {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-right: 0.8rem;
+    }
+    
+    .search-bar input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 0.4rem 0;
+      font-family: inherit;
+      background: transparent;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+    
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .avatar:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 2rem 5%;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--light);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--gradient-primary);
+    }
+    
+    .hero-entrepreneur {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    
+    .hero-entrepreneur .icon {
+      font-size: 3.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+    
+    .hero-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+    
+    /* Sections */
+    .section {
+      background: linear-gradient(120deg, #f8f5ff 0%, #f5f5ff 100%);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(108,52,131,0.05);
+      padding: 2rem;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+    }
+    
+    .section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(108,52,131,0.12);
+    }
+    
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .section-title i {
+      font-size: 1.2rem;
+    }
+    
+    .section-content {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+    
+    .section-content ul {
+      padding-left: 1.5rem;
+      list-style-type: none;
+    }
+    
+    .section-content li {
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 1.8rem;
+    }
+    
+    .section-content li::before {
+      content: '•';
+      color: var(--primary);
+      font-size: 1.5rem;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+    
+    .privacy-box {
+      background: rgba(248, 249, 250, 0.7);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-top: 1.5rem;
+      border: 1px solid rgba(108,52,131,0.1);
+      backdrop-filter: blur(5px);
+    }
+    
+    .privacy-box b {
+      color: var(--primary);
+    }
+    
+    .cta-container {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--gradient-primary);
+      color: var(--light);
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(108,52,131,0.2);
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(108,52,131,0.3);
+    }
+    
+    .cta-btn:hover::before {
+      left: 100%;
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--dark);
+      color: var(--light);
+      text-align: center;
+      padding: 2.5rem 5% 1.5rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .footer a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    
+    .footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: width 0.3s ease;
+    }
+    
+    .footer a:hover {
+      color: var(--secondary);
+    }
+    
+    .footer a:hover::after {
+      width: 100%;
+    }
+    
+    .footer-copyright {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-top: 1rem;
+    }
+    
+    /* Responsive */
+    @media (min-width: 768px) {
+      .logo-text {
+        display: block;
+      }
+      
+      .hero-title {
+        font-size: 2.8rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      
+      .search-bar {
+        order: 3;
+        max-width: 100%;
+        margin-top: 0.5rem;
+      }
+      
+      .container {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+      }
+      
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .hero-desc {
+        font-size: 1.1rem;
+      }
+      
+      .section {
+        padding: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.8rem;
+      }
+      
+      .cta-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 1rem;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="logo">
+      <img src="images/LINKIDEA-COLOUR.png" alt="LinkIdea" class="logo-img">
+      <span class="logo-text">LinkIdea</span>
+    </a>
+    
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Rechercher des problèmes, idées ou solutions..." id="searchInput" aria-label="Rechercher">
+    </div>
+    
+    <div class="user-actions">
+      <div class="avatar" id="userAvatar" title="Mon compte">
+        <i class="fas fa-user"></i>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      <section class="hero-entrepreneur">
+        <div class="icon"><i class="fas fa-rocket"></i></div>
+        <h1 class="hero-title">Libérez votre potentiel entrepreneurial</h1>
+        <p class="hero-desc">Rejoignez une communauté dynamique qui transforme les défis en opportunités et crée des solutions innovantes pour demain.</p>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title"><i class="fas fa-star"></i> Pourquoi choisir LinkIdea ?</h2>
+        <div class="section-content">
+          <ul>
+            <li><strong>Réseau d'opportunités</strong> : Accédez à des centaines de problèmes identifiés et d'idées validées prêtes à être transformées en startups.</li>
+            <li><strong>Écosystème collaboratif</strong> : Connectez-vous avec des innovateurs, experts techniques et business angels pour concrétiser vos projets.</li>
+            <li><strong>Ressources exclusives</strong> : Bénéficiez de templates, outils et formations pour accélérer le développement de votre entreprise.</li>
+            <li><strong>Visibilité</strong> : Présentez vos solutions à notre communauté et trouvez vos premiers clients.</li>
+          </ul>
+        </div>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title"><i class="fas fa-lightbulb"></i> Notre approche unique</h2>
+        <div class="section-content">
+          <p>Chez LinkIdea, nous croyons que les meilleures innovations naissent de la rencontre entre problèmes réels et esprits créatifs. Notre plateforme facilite cette synergie à travers :</p>
+          <ul>
+            <li>Un processus structuré pour valider et affiner les idées</li>
+            <li>Des outils de collaboration et de prototypage</li>
+            <li>Un accès à des données marché et tendances</li>
+            <li>Des événements et défis thématiques</li>
+          </ul>
+        </div>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title"><i class="fas fa-shield-alt"></i> Engagement et confidentialité</h2>
+        <div class="section-content">
+          <p>Votre confiance est notre priorité. Nous avons bâti un environnement sécurisé où l'innovation peut s'épanouir en toute sérénité.</p>
+          
+          <div class="privacy-box">
+            <p><b>Protection des données :</b> Vos informations et contributions sont sécurisées et ne seront jamais partagées sans votre consentement explicite.</p>
+            <p><b>Propriété intellectuelle :</b> Vous conservez tous les droits sur vos idées et projets. Notre plateforme facilite la documentation et la protection de votre travail.</p>
+            <p><b>Communauté bienveillante :</b> Chaque membre s'engage à respecter notre charte éthique fondée sur le respect, la transparence et l'entraide.</p>
+            <p><a href="#" style="color: var(--primary); font-weight: 600;">Consulter notre politique de confidentialité complète</a></p>
+          </div>
+        </div>
+      </section>
+      
+      <div class="cta-container">
+        <a href="espace-entrepreneur.html" class="cta-btn">
+          <i class="fas fa-user-plus"></i> Rejoindre gratuitement
+        </a>
+      </div>
+    </div>
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="accueil-pinterest.html">Accueil</a>
+        <a href="#">Fonctionnalités</a>
+        <a href="#">Tarifs</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">CGU</a>
+      </div>
+      <div class="footer-copyright">
+        © 2024 LinkIdea - Tous droits réservés | Construit avec <i class="fas fa-heart" style="color: #ff4d79;"></i> pour les entrepreneurs
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Gestion de l'avatar utilisateur
+    function initUserAvatar() {
+      const avatar = document.getElementById('userAvatar');
+      const userData = JSON.parse(localStorage.getItem('userData')) || {};
+      
+      if (userData.username) {
+        // Créer des initiales à partir du nom
+        const initials = userData.username
+          .split(' ')
+          .map(name => name[0])
+          .join('')
+          .toUpperCase()
+          .substring(0, 2);
+        
+        avatar.textContent = initials;
+        avatar.title = `Profil de ${userData.username}`;
+      } else {
+        avatar.innerHTML = '<i class="fas fa-user"></i>';
+        avatar.title = 'Mon compte';
+      }
+      
+      avatar.addEventListener('click', () => {
+        window.location.href = 'espace-personnel.html';
+      });
+    }
+    
+    // Initialisation au chargement
+    document.addEventListener('DOMContentLoaded', () => {
+      initUserAvatar();
+      
+      // Animation légère au scroll
+      const sections = document.querySelectorAll('.section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      sections.forEach(section => {
+        section.style.opacity = 0;
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkIdea - Plateforme collaborative pour transformer les problèmes en opportunités entrepreneuriales">
+  <title>LinkIdea | Appels à Solutions Innovantes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c3483;
+      --primary-light: #9c64b4;
+      --primary-dark: #4a235d;
+      --secondary: #b388ff;
+      --tertiary: #e170ff;
+      --background: #f9f6fc;
+      --surface: #fff;
+      --text: #2d133b;
+      --text-light: #5a5a5a;
+      --border: #e0d0ee;
+      --success: #28a745;
+      --warning: #ffc107;
+      --error: #dc3545;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(108, 52, 131, 0.1);
+      --shadow-md: 0 4px 6px rgba(108, 52, 131, 0.1);
+      --shadow-lg: 0 10px 15px rgba(108, 52, 131, 0.1);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* Header amélioré avec animation */
+    .header {
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    .header.scrolled {
+      padding: 0.75rem 2rem;
+      box-shadow: 0 4px 12px rgba(108, 52, 131, 0.15);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .logo img {
+      height: 50px;
+      transition: var(--transition);
+    }
+    .logo:hover img {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+    .nav-link {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      padding: 0.5rem 0;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    .btn {
+      padding: 0.6rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: 2px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: rgba(108, 52, 131, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* Bannière d'information améliorée */
+    .info-banner {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 0.75rem 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .info-banner::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: pulse 8s infinite alternate;
+    }
+    .info-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: pulse 6s infinite alternate-reverse;
+    }
+    .info-banner a {
+      color: white;
+      text-decoration: underline;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+      transition: var(--transition);
+    }
+    .info-banner a:hover {
+      color: var(--secondary);
+    }
+    .info-banner i {
+      position: relative;
+      z-index: 1;
+    }
+    .info-banner span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Section améliorée avec effets */
+    .hero {
+      background: linear-gradient(120deg, #fff 0%, #f6edfa 60%, var(--secondary) 100%);
+      color: var(--primary);
+      padding: 4rem 2rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-content {
+      max-width: 600px;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-title {
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      position: relative;
+      font-family: 'Poppins', sans-serif;
+    }
+    .hero-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-light);
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+    .hero-image {
+      position: relative;
+      width: 45%;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 0;
+      margin: 0;
+    }
+    .hero-illustration {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 380px;
+      min-width: 200px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      animation: heroFloatImg 6s ease-in-out infinite;
+      transition: var(--transition);
+    }
+    .hero-illustration:hover {
+      transform: scale(1.02);
+    }
+    @keyframes heroFloatImg {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.1; }
+      100% { transform: scale(1.2); opacity: 0.2; }
+    }
+    .hero-blob {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: linear-gradient(135deg, var(--secondary), var(--tertiary));
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      opacity: 0.15;
+      z-index: 0;
+      animation: heroFloat 8s ease-in-out infinite;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      50% { transform: translate(-50%, -55%) scale(1.05) rotate(5deg); }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Section Title améliorée */
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      border-radius: 2px;
+    }
+
+    /* Filters Bar améliorée */
+    .filters-container {
+      background: white;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 3rem;
+      transition: var(--transition);
+    }
+    .filters-container:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .filters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .filters-header h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-reset-filters {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    .btn-reset-filters:hover {
+      color: var(--primary-dark);
+      transform: translateX(3px);
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      padding: 1.75rem;
+    }
+    .filter-group {
+      position: relative;
+    }
+    .filter-label {
+      display: flex;
+      align-items: center;
+      background: #f9f9f9;
+      border-radius: var(--radius-sm);
+      padding: 0 15px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .filter-label:focus-within {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(156, 100, 180, 0.2);
+    }
+    .filter-label i {
+      color: var(--text-light);
+      margin-right: 10px;
+      font-size: 0.9rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .filter-select {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: white;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 15px;
+      transition: var(--transition);
+    }
+    .filter-select:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(156, 100, 180, 0.2);
+    }
+    .btn-filter-apply {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-filter-apply:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Problems List améliorée */
+    .problems-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .problem-item {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 1.75rem;
+      transition: var(--transition);
+      border-left: 4px solid var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+      transition: var(--transition);
+      opacity: 0;
+    }
+    .problem-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .problem-item:hover::before {
+      opacity: 1;
+    }
+    .problem-item-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    .problem-item-title {
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      transition: var(--transition);
+    }
+    .problem-item:hover .problem-item-title {
+      color: var(--primary);
+    }
+    .problem-item-desc {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+    .problem-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .problem-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .meta-category, .meta-deadline {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-light);
+    }
+    .meta-category i, .meta-deadline i {
+      color: var(--primary-light);
+    }
+    .meta-status {
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .status-open {
+      background: #e6f7ee;
+      color: var(--success);
+    }
+    .status-in-progress {
+      background: #fff8e6;
+      color: var(--warning);
+    }
+    .status-closed {
+      background: #feeaea;
+      color: var(--error);
+    }
+    .btn-details {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    .btn-details:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Pagination améliorée */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 3rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      padding: 0.7rem 1.2rem;
+      min-width: 42px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-btn:hover:not(.active, :disabled) {
+      background: rgba(156, 100, 180, 0.1);
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    .page-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .page-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Stats Section améliorée */
+    .stats {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 3rem 2rem;
+      margin: 4rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+      z-index: 1;
+      transition: var(--transition);
+    }
+    .stat-item:hover {
+      transform: translateY(-5px);
+    }
+    .stat-item::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 60px;
+      background: var(--border);
+    }
+    .stat-item:last-child::after {
+      display: none;
+    }
+    .stat-number {
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .stat-number i {
+      font-size: 1.5rem;
+      color: var(--secondary);
+    }
+    .stat-label {
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    /* CTA Section améliorée */
+    .cta {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      margin-top: 4rem;
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: pulse 8s infinite alternate;
+    }
+    .cta::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -150px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      animation: pulse 10s infinite alternate-reverse;
+    }
+    .cta-content {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+      font-family: 'Poppins', sans-serif;
+    }
+    .cta-description {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      background: white;
+      color: var(--primary);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Footer amélioré */
+    .footer {
+      background: var(--surface);
+      color: var(--text);
+      padding: 4rem 2rem 2rem;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 3rem;
+    }
+    .footer-about {
+      display: flex;
+      flex-direction: column;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+    }
+    .footer-logo i {
+      font-size: 1.75rem;
+      color: var(--secondary);
+    }
+    .footer-description {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #f3e8ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+    .footer-links-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+    }
+    .footer-links-title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--secondary);
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-link {
+      margin-bottom: 1rem;
+    }
+    .footer-link a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .footer-link a:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+    .footer-link i {
+      font-size: 0.8rem;
+      color: var(--secondary);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      border: none;
+      outline: none;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Loading animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+    .tooltip .tooltip-text {
+      visibility: hidden;
+      width: 120px;
+      background-color: var(--text);
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 0.8rem;
+    }
+    .tooltip .tooltip-text::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: var(--text) transparent transparent transparent;
+    }
+    .tooltip:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 0.25em 0.6em;
+      font-size: 0.75em;
+      font-weight: 600;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      vertical-align: baseline;
+      border-radius: 50px;
+      transition: var(--transition);
+    }
+    .badge-primary {
+      color: white;
+      background-color: var(--primary);
+    }
+    .badge-secondary {
+      color: white;
+      background-color: var(--secondary);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 10000;
+      overflow-y: auto;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal.show {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+    }
+    .modal-content {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      width: 90%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      transform: translateY(-50px);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    .modal.show .modal-content {
+      transform: translateY(0);
+    }
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 0;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+    .modal-close:hover {
+      color: var(--error);
+      transform: rotate(90deg);
+    }
+    .modal-body {
+      padding: 1.5rem;
+    }
+    .modal-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    /* Form styles */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108, 52, 131, 0.2);
+      outline: none;
+    }
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Responsive Design amélioré */
+    @media (max-width: 1200px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .hero-subtitle {
+        font-size: 1.15rem;
+      }
+      .cta-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 1rem;
+      }
+      .hero-content {
+        max-width: 100%;
+        margin-bottom: 3rem;
+        text-align: center;
+      }
+      .hero-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-image {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+      }
+      .stat-item::after {
+        display: none;
+      }
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1.25rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .user-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+      .cta-title {
+        font-size: 1.8rem;
+      }
+      .cta-description {
+        font-size: 1.1rem;
+      }
+      .stat-number {
+        font-size: 2.25rem;
+      }
+      .modal-content {
+        width: 95%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 1.8rem;
+      }
+      .hero-illustration {
+        max-width: 240px;
+      }
+      .hero-blob {
+        width: 280px;
+        height: 280px;
+      }
+      .cta {
+        padding: 3rem 1.5rem;
+      }
+      .cta-title {
+        font-size: 1.5rem;
+      }
+      .cta-description {
+        font-size: 1rem;
+      }
+      .problem-item-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .problem-meta {
+        gap: 0.75rem;
+      }
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .footer-about {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+      }
+      .page-btn {
+        padding: 0.6rem 0.9rem;
+      }
+    }
+
+    /* Dark mode toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      border: none;
+      outline: none;
+    }
+    .dark-mode-toggle:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      --background: #1a1a2e;
+      --surface: #16213e;
+      --text: #f1f1f1;
+      --text-light: #b8b8b8;
+      --border: #2a3a5e;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+    }
+    body.dark-mode .filter-label {
+      background: #2a3a5e;
+    }
+    body.dark-mode .search-input {
+      color: var(--text);
+    }
+    body.dark-mode .filter-select {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    body.dark-mode .btn-details {
+      background: var(--primary);
+    }
+    body.dark-mode .modal-content {
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Institutionnel avec effet de scroll -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span><img src="images/LINKIDEA-COLOUR.png" alt="LINKIDEA-COLOUR"></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#" class="nav-link active">Appels à solutions</a>
+      <a href="#" class="nav-link">Problèmes en cours</a>
+      <a href="#" class="nav-link">Startups nées</a>
+      <a href="#" class="nav-link">Ressources</a>
+    </nav>
+    <div class="user-actions">
+      <button class="btn btn-outline">
+        <i class="fas fa-sign-in-alt"></i> Connexion
+      </button>
+      <button class="btn btn-primary" id="submitProblemBtn">
+        <i class="fas fa-plus"></i> Soumettre
+      </button>
+    </div>
+  </header>
+
+  <!-- Bannière d'information améliorée -->
+  <div class="info-banner">
+    <i class="fas fa-info-circle"></i>
+    <span>Découvrez notre nouveau programme d'accompagnement pour les entrepreneurs. <a href="#">En savoir plus →</a></span>
+  </div>
+
+  <!-- Hero Section Professionnelle améliorée -->
+  <section class="hero">
+    <div class="hero-content animate-fade">
+      <h1 class="hero-title">Transformez les problèmes en opportunités entrepreneuriales</h1>
+      <p class="hero-subtitle">
+        Postez vos problèmes du quotidien, votez pour les plus urgents, et collaborez avec des entrepreneurs pour créer des solutions innovantes et pertinentes.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroSubmitProblemBtn">
+          <i class="fas fa-plus"></i> Soumettre un problème
+        </button>
+        <button class="btn btn-outline">
+          <i class="fas fa-rocket"></i> Devenir entrepreneur
+        </button>
+      </div>
+    </div>
+    <div class="hero-image animate-fade" style="animation-delay: 0.2s;">
+      <div class="hero-blob"></div>
+      <img src="images/pngegg.png" alt="Innovation" class="hero-illustration" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h2 class="section-title animate-fade">Problèmes récents</h2>
+    
+    <!-- Filters Professionnels améliorés -->
+    <div class="filters-container animate-fade">
+      <div class="filters-header">
+        <h3>Filtrer les problèmes</h3>
+        <button class="btn-reset-filters">
+          <i class="fas fa-redo"></i> Réinitialiser
+        </button>
+      </div>
+      <div class="filters-grid">
+        <div class="filter-group">
+          <div class="filter-label">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search" placeholder="Mot-clé, référence..." class="search-input">
+          </div>
+        </div>
+        <div class="filter-group">
+          <select class="filter-select" id="category">
+            <option value="">Tous secteurs</option>
+            <option>Services</option>
+            <option>Santé</option>
+            <option>Éducation</option>
+            <option>Technologie</option>
+            <option>Transport</option>
+            <option>Environnement</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <select class="filter-select" id="region">
+            <option value="">Toutes régions</option>
+            <option>Casablanca</option>
+            <option>Rabat</option>
+            <option>Marrakech</option>
+            <option>Tanger</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <select class="filter-select" id="status">
+            <option value="">Tous statuts</option>
+            <option>Ouvert</option>
+            <option>En cours</option>
+            <option>Résolu</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <button class="btn-filter-apply">
+            <i class="fas fa-filter"></i> Appliquer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problems Grid améliorée -->
+    <div class="problems-list" id="problems-container">
+      <!-- Carte 1 -->
+      <div class="problem-item animate-fade" data-category="Services" data-region="Casablanca" data-status="Ouvert">
+        <div class="problem-item-header">
+          <span class="problem-ref">REF: #LI-2023-045</span>
+          <span class="problem-date">Publié le 15/06/2023</span>
+        </div>
+        <h3 class="problem-item-title">Trouver un plombier fiable en urgence</h3>
+        <div class="problem-item-desc">
+          Besoin d'une plateforme qui certifie les artisans avec notation en temps réel et disponibilité immédiate pour les urgences. Actuellement, il est difficile de trouver des professionnels qualifiés rapidement pour des problèmes urgents comme les fuites d'eau.
+        </div>
+        <div class="problem-item-footer">
+          <div class="problem-meta">
+            <span class="meta-category"><i class="fas fa-tag"></i> Services</span>
+            <span class="meta-deadline"><i class="far fa-clock"></i> Clôture: 30/09/2023</span>
+            <span class="meta-status status-open"><i class="fas fa-circle"></i> Ouvert</span>
+          </div>
+          <div class="problem-actions">
+            <button class="btn-details" data-problem-id="LI-2023-045">
+              <i class="far fa-eye"></i> Voir détails
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Problème 2 -->
+      <div class="problem-item animate-fade" data-category="Santé" data-region="Rabat" data-status="En cours">
+        <div class="problem-item-header">
+          <span class="problem-ref">REF: #LI-2023-044</span>
+          <span class="problem-date">Publié le 10/06/2023</span>
+        </div>
+        <h3 class="problem-item-title">Délais trop longs pour RDV médecin</h3>
+        <div class="problem-item-desc">
+          Système de prise de rendez-vous médical inefficace avec des délais pouvant atteindre plusieurs mois pour les spécialistes. Une plateforme centralisée pourrait optimiser les créneaux disponibles et réduire les temps d'attente pour les patients.
+        </div>
+        <div class="problem-item-footer">
+          <div class="problem-meta">
+            <span class="meta-category"><i class="fas fa-tag"></i> Santé</span>
+            <span class="meta-deadline"><i class="far fa-clock"></i> Clôture: 25/08/2023</span>
+            <span class="meta-status status-in-progress"><i class="fas fa-spinner"></i> En cours</span>
+          </div>
+          <div class="problem-actions">
+            <button class="btn-details" data-problem-id="LI-2023-044">
+              <i class="far fa-eye"></i> Voir détails
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Problème 3 -->
+      <div class="problem-item animate-fade" data-category="Environnement" data-region="Marrakech" data-status="Ouvert">
+        <div class="problem-item-header">
+          <span class="problem-ref">REF: #LI-2023-043</span>
+          <span class="problem-date">Publié le 05/06/2023</span>
+        </div>
+        <h3 class="problem-item-title">Gaspillage alimentaire dans les cantines scolaires</h3>
+        <div class="problem-item-desc">
+          30% de la nourriture jetée quotidiennement dans les écoles. Besoin d'une solution de redistribution aux associations ou familles dans le besoin, avec une app de gestion des surplus permettant de coordonner la collecte et la distribution en temps réel.
+        </div>
+        <div class="problem-item-footer">
+          <div class="problem-meta">
+            <span class="meta-category"><i class="fas fa-tag"></i> Environnement</span>
+            <span class="meta-deadline"><i class="far fa-clock"></i> Clôture: 15/09/2023</span>
+            <span class="meta-status status-open"><i class="fas fa-circle"></i> Ouvert</span>
+          </div>
+          <div class="problem-actions">
+            <button class="btn-details" data-problem-id="LI-2023-043">
+              <i class="far fa-eye"></i> Voir détails
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Problème 4 -->
+      <div class="problem-item animate-fade" data-category="Transport" data-region="Tanger" data-status="Résolu">
+        <div class="problem-item-header">
+          <span class="problem-ref">REF: #LI-2023-042</span>
+          <span class="problem-date">Publié le 28/05/2023</span>
+        </div>
+        <h3 class="problem-item-title">Transport scolaire non sécurisé</h3>
+        <div class="problem-item-desc">
+          Absence de système fiable pour suivre les trajets des bus scolaires en temps réel et prévenir les parents en cas d'incident. Un système GPS avec notifications serait idéal pour rassurer les parents et améliorer la sécurité des enfants.
+        </div>
+        <div class="problem-item-footer">
+          <div class="problem-meta">
+            <span class="meta-category"><i class="fas fa-tag"></i> Transport</span>
+            <span class="meta-deadline"><i class="far fa-clock"></i> Clôture: 10/07/2023</span>
+            <span class="meta-status status-closed"><i class="fas fa-check-circle"></i> Résolu</span>
+          </div>
+          <div class="problem-actions">
+            <button class="btn-details" data-problem-id="LI-2023-042">
+              <i class="far fa-eye"></i> Voir solution
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Problème 5 -->
+      <div class="problem-item animate-fade" data-category="Technologie" data-region="Casablanca" data-status="Ouvert">
+        <div class="problem-item-header">
+          <span class="problem-ref">REF: #LI-2023-041</span>
+          <span class="problem-date">Publié le 20/05/2023</span>
+        </div>
+        <h3 class="problem-item-title">Difficulté à trouver des développeurs qualifiés</h3>
+        <div class="problem-item-desc">
+          Les petites entreprises ont du mal à recruter des développeurs compétents pour des projets ponctuels. Une plateforme de mise en relation avec vérification des compétences et système de notation serait très utile.
+        </div>
+        <div class="problem-item-footer">
+          <div class="problem-meta">
+            <span class="meta-category"><i class="fas fa-tag"></i> Technologie</span>
+            <span class="meta-deadline"><i class="far fa-clock"></i> Clôture: 30/08/2023</span>
+            <span class="meta-status status-open"><i class="fas fa-circle"></i> Ouvert</span>
+          </div>
+          <div class="problem-actions">
+            <button class="btn-details" data-problem-id="LI-2023-041">
+              <i class="far fa-eye"></i> Voir détails
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Professionnelle améliorée -->
+    <div class="pagination animate-fade" style="animation-delay: 0.8s;">
+      <button class="page-btn" disabled>
+        <i class="fas fa-chevron-left"></i> Précédent
+      </button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">4</button>
+      <button class="page-btn">5</button>
+      <button class="page-btn">
+        Suivant <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Stats Section améliorée -->
+    <div class="stats animate-fade" style="animation-delay: 0.9s;">
+      <div class="stat-item">
+        <div class="stat-number">1,245 <i class="fas fa-lightbulb"></i></div>
+        <div class="stat-label">Problèmes soumis</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">327 <i class="fas fa-brain"></i></div>
+        <div class="stat-label">Solutions proposées</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">89 <i class="fas fa-rocket"></i></div>
+        <div class="stat-label">Startups créées</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5,678 <i class="fas fa-users"></i></div>
+        <div class="stat-label">Membres actifs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section améliorée -->
+  <section class="cta animate-fade" style="animation-delay: 1s;">
+    <div class="cta-content">
+      <h2 class="cta-title">Prêt à transformer des problèmes en opportunités ?</h2>
+      <p class="cta-description">
+        Rejoignez notre communauté de solutionneurs et d'entrepreneurs pour créer ensemble les innovations de demain. Que vous soyez porteur de problèmes ou entrepreneur, LinkIdea est la plateforme qu'il vous faut.
+      </p>
+      <button class="cta-btn">
+        Commencer maintenant <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer amélioré -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-about">
+        <a href="index.html" class="footer-logo">
+          <i class="fas fa-lightbulb"></i>
+          <span>LinkIdea</span>
+        </a>
+        <p class="footer-description">
+          La plateforme collaborative qui transforme les frustrations du quotidien en opportunités entrepreneuriales. Ensemble, bâtissons les solutions de demain.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-links-container">
+        <h3 class="footer-links-title">Navigation</h3>
+        <ul class="footer-links">
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Problèmes</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Solutions</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Entrepreneurs</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Success stories</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-container">
+        <h3 class="footer-links-title">Ressources</h3>
+        <ul class="footer-links">
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Guides</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Événements</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-container">
+        <h3 class="footer-links-title">Légal</h3>
+        <ul class="footer-links">
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Conditions d'utilisation</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Politique de confidentialité</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Mentions légales</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Cookies</a></li>
+          <li class="footer-link"><a href="#"><i class="fas fa-chevron-right"></i> Accessibilité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 202 LinkIdea. Tous droits réservés. | Made with <i class="fas fa-heart" style="color: var(--error);"></i> 
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" aria-label="Retour en haut de la page">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Dark mode toggle -->
+  <button class="dark-mode-toggle" aria-label="Basculer en mode sombre">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <!-- Modal pour soumettre un problème -->
+  <div class="modal" id="submitProblemModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Soumettre un nouveau problème</h3>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="problemForm">
+          <div class="form-group">
+            <label for="problemTitle" class="form-label">Titre du problème *</label>
+            <input type="text" id="problemTitle" class="form-control" required placeholder="Décrivez brièvement le problème">
+          </div>
+          <div class="form-group">
+            <label for="problemDescription" class="form-label">Description détaillée *</label>
+            <textarea id="problemDescription" class="form-control" required placeholder="Décrivez en détail le problème, son impact et pourquoi une solution serait utile"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="problemCategory" class="form-label">Catégorie *</label>
+            <select id="problemCategory" class="form-control" required>
+              <option value="">Sélectionnez une catégorie</option>
+              <option>Services</option>
+              <option>Santé</option>
+              <option>Éducation</option>
+              <option>Technologie</option>
+              <option>Transport</option>
+              <option>Environnement</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="problemRegion" class="form-label">Région concernée</label>
+            <select id="problemRegion" class="form-control">
+              <option value="">Toutes régions</option>
+              <option>Casablanca</option>
+              <option>Rabat</option>
+              <option>Marrakech</option>
+              <option>Tanger</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="cancelProblem">Annuler</button>
+            <button type="submit" class="btn btn-primary">Soumettre</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal pour voir les détails d'un problème -->
+  <div class="modal" id="problemDetailsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="problemModalTitle">Détails du problème</h3>
+        <button class="modal-close" id="closeDetailsModal">&times;</button>
+      </div>
+      <div class="modal-body" id="problemModalBody">
+        <!-- Contenu dynamique sera inséré ici -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="proposeSolutionBtn">Proposer une solution</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animation du header au scroll
+      const header = document.querySelector('.header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Back to top button
+      const backToTopButton = document.querySelector('.back-to-top');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+          backToTopButton.classList.add('visible');
+        } else {
+          backToTopButton.classList.remove('visible');
+        }
+      });
+      backToTopButton.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Dark mode toggle
+      const darkModeToggle = document.querySelector('.dark-mode-toggle');
+      darkModeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+        const icon = this.querySelector('i');
+        if (document.body.classList.contains('dark-mode')) {
+          icon.classList.remove('fa-moon');
+          icon.classList.add('fa-sun');
+          localStorage.setItem('darkMode', 'enabled');
+        } else {
+          icon.classList.remove('fa-sun');
+          icon.classList.add('fa-moon');
+          localStorage.setItem('darkMode', 'disabled');
+        }
+      });
+
+      // Vérifier le mode sombre au chargement
+      if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+        const icon = darkModeToggle.querySelector('i');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      }
+
+      // Filtres avec debounce pour la recherche
+      let searchTimer;
+      const searchInput = document.getElementById('search');
+      const categorySelect = document.getElementById('category');
+      const regionSelect = document.getElementById('region');
+      const statusSelect = document.getElementById('status');
+      const problemsContainer = document.getElementById('problems-container');
+      const problemItems = problemsContainer.querySelectorAll('.problem-item');
+      const resetFiltersBtn = document.querySelector('.btn-reset-filters');
+      const applyFiltersBtn = document.querySelector('.btn-filter-apply');
+
+      function filterProblems() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const category = categorySelect.value.toLowerCase();
+        const region = regionSelect.value.toLowerCase();
+        const status = statusSelect.value.toLowerCase();
+        
+        problemItems.forEach(item => {
+          const itemCategory = item.dataset.category.toLowerCase();
+          const itemRegion = item.dataset.region.toLowerCase();
+          const itemStatus = item.dataset.status.toLowerCase();
+          const itemTitle = item.querySelector('.problem-item-title').textContent.toLowerCase();
+          const itemDesc = item.querySelector('.problem-item-desc').textContent.toLowerCase();
+          
+          const matchSearch = !searchTerm || 
+            itemTitle.includes(searchTerm) || 
+            itemDesc.includes(searchTerm);
+          const matchCategory = !category || itemCategory.includes(category);
+          const matchRegion = !region || itemRegion.includes(region);
+          const matchStatus = !status || itemStatus.includes(status);
+          
+          if (matchSearch && matchCategory && matchRegion && matchStatus) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      }
+
+      searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(filterProblems, 500);
+      });
+      
+      categorySelect.addEventListener('change', filterProblems);
+      regionSelect.addEventListener('change', filterProblems);
+      statusSelect.addEventListener('change', filterProblems);
+
+      resetFiltersBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        categorySelect.value = '';
+        regionSelect.value = '';
+        statusSelect.value = '';
+        filterProblems();
+      });
+
+      applyFiltersBtn.addEventListener('click', filterProblems);
+
+      // Animation au survol des cartes
+      document.querySelectorAll('.problem-item').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-5px)';
+        });
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = '';
+        });
+      });
+
+      // Animation d'apparition progressive
+      const animateElements = document.querySelectorAll('.animate-fade');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      animateElements.forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+        observer.observe(el);
+      });
+
+      // Gestion des modals
+      const submitProblemModal = document.getElementById('submitProblemModal');
+      const problemDetailsModal = document.getElementById('problemDetailsModal');
+      const submitProblemBtn = document.getElementById('submitProblemBtn');
+      const heroSubmitProblemBtn = document.getElementById('heroSubmitProblemBtn');
+      const closeModal = document.getElementById('closeModal');
+      const closeDetailsModal = document.getElementById('closeDetailsModal');
+      const cancelProblem = document.getElementById('cancelProblem');
+      const problemForm = document.getElementById('problemForm');
+      const proposeSolutionBtn = document.getElementById('proposeSolutionBtn');
+
+      // Ouvrir modal de soumission
+      [submitProblemBtn, heroSubmitProblemBtn].forEach(btn => {
+        btn.addEventListener('click', function() {
+          submitProblemModal.classList.add('show');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      // Fermer modals
+      [closeModal, closeDetailsModal, cancelProblem].forEach(btn => {
+        btn.addEventListener('click', function() {
+          submitProblemModal.classList.remove('show');
+          problemDetailsModal.classList.remove('show');
+          document.body.style.overflow = '';
+        });
+      });
+
+      // Soumission du formulaire
+      problemForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Ici vous pourriez ajouter la logique pour soumettre le problème
+        alert('Problème soumis avec succès!');
+        submitProblemModal.classList.remove('show');
+        document.body.style.overflow = '';
+        problemForm.reset();
+      });
+
+      // Boutons de détails
+      document.querySelectorAll('.btn-details').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const problemItem = this.closest('.problem-item');
+          const problemTitle = problemItem.querySelector('.problem-item-title').textContent;
+          const problemDesc = problemItem.querySelector('.problem-item-desc').textContent;
+          const problemRef = problemItem.querySelector('.problem-ref').textContent;
+          const problemDate = problemItem.querySelector('.problem-date').textContent;
+          const problemCategory = problemItem.querySelector('.meta-category').textContent;
+          const problemDeadline = problemItem.querySelector('.meta-deadline').textContent;
+          const problemStatus = problemItem.querySelector('.meta-status').textContent;
+          
+          // Remplir le modal avec les détails
+          document.getElementById('problemModalTitle').textContent = problemTitle;
+          document.getElementById('problemModalBody').innerHTML = `
+            <div class="problem-meta">
+              <p><strong>${problemRef}</strong> - ${problemDate}</p>
+              <p>${problemCategory} - ${problemDeadline}</p>
+              <p>Statut: ${problemStatus}</p>
+            </div>
+            <div class="problem-description">
+              <h4>Description:</h4>
+              <p>${problemDesc}</p>
+            </div>
+          `;
+          
+          problemDetailsModal.classList.add('show');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      // Bouton proposer une solution
+      proposeSolutionBtn.addEventListener('click', function() {
+        alert('Fonctionnalité "Proposer une solution" sera implémentée dans une version future.');
+        problemDetailsModal.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+
+      // Fermer modals en cliquant à l'extérieur
+      window.addEventListener('click', function(e) {
+        if (e.target === submitProblemModal) {
+          submitProblemModal.classList.remove('show');
+          document.body.style.overflow = '';
+        }
+        if (e.target === problemDetailsModal) {
+          problemDetailsModal.classList.remove('show');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

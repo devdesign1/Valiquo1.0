@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorer les solutions | LinkIdea</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c3483;
+      --primary-light: rgba(108, 52, 131, 0.1);
+      --secondary: #b388ff;
+      --tertiary: #e170ff;
+      --accent: #a29bfe;
+      --pastel: #f6edfa;
+      --indigo: #4b2067;
+      --light: #fff;
+      --dark: #2d133b;
+      --gray: #6d6d6d;
+      --light-gray: #f5f5f5;
+      --success: #6fcf97;
+      --background: var(--pastel);
+      --surface: var(--light);
+      --text-primary: var(--dark);
+      --text-secondary: var(--gray);
+      --border: #e0e0e0;
+      --warning: #FFB800;
+      --error: #FF4D79;
+      --card-shadow: 0px 4px 24px rgba(108, 52, 131, 0.08);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --radius-md: 16px;
+      --radius-sm: 8px;
+      --radius-lg: 24px;
+      --shadow-sm: 0px 2px 8px rgba(108, 52, 131, 0.08);
+      --shadow-lg: 0 8px 32px rgba(108, 52, 131, 0.15);
+    }
+    
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    
+    /* Header amélioré */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    
+    .logo img {
+      height: 60px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    
+    .logo:hover img {
+      transform: scale(1.05);
+    }
+    
+    .search-container {
+      flex: 1;
+      min-width: 250px;
+      max-width: 500px;
+    }
+    
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.85);
+      border-radius: 14px;
+      padding: 0.5rem 1rem;
+      width: 100%;
+      box-shadow: 0 4px 18px rgba(108,52,131,0.10), 0 1.5px 6px rgba(108,52,131,0.06);
+      border: 1.5px solid var(--primary);
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    .search-bar:focus-within {
+      box-shadow: 0 6px 24px rgba(108,52,131,0.18);
+      border: 2px solid var(--tertiary);
+    }
+    
+    .search-bar i {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-right: 0.5rem;
+      transition: color 0.3s;
+    }
+    
+    .search-bar input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 0.4rem 0;
+      font-family: inherit;
+      background: transparent;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+      padding: 0.5rem 0;
+      white-space: nowrap;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary);
+    }
+    
+    .nav-link.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+    
+    .user-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: var(--light);
+      box-shadow: 0px 4px 12px rgba(108, 52, 131, 0.25);
+    }
+    
+    .btn-primary:hover {
+      background: var(--tertiary);
+      transform: translateY(-2px);
+      box-shadow: 0px 6px 16px rgba(108, 52, 131, 0.35);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    
+    .btn-outline:hover {
+      background: rgba(179, 136, 255, 0.08);
+      border-color: var(--tertiary);
+    }
+    
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .avatar:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Hero section améliorée */
+    .explore-hero {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    
+    .explore-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=2072&auto=format&fit=crop') center/cover;
+      opacity: 0.1;
+    }
+    
+    .explore-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    
+    .explore-hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      position: relative;
+    }
+    
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    
+    .stat-item {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(5px);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    /* Filtres améliorés */
+    .solution-filters {
+      display: flex;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .filter-card {
+      flex: 1;
+      min-width: 250px;
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .filter-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .filter-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+    }
+    
+    .filter-option {
+      margin-bottom: 1rem;
+    }
+    
+    .filter-option label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    
+    .filter-select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--light);
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .filter-select:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    
+    /* Carte interactive */
+    .map-container {
+      height: 400px;
+      background: var(--light);
+      border-radius: var(--radius-lg);
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .map-container:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .map-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-secondary);
+    }
+    
+    .map-placeholder i {
+      font-size: 3rem;
+      color: var(--primary-light);
+      margin-bottom: 1rem;
+    }
+    
+    /* Section titre */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .section-title i {
+      color: var(--primary);
+    }
+    
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      margin-left: 1rem;
+    }
+    
+    .view-all {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    
+    .view-all:hover {
+      color: var(--tertiary);
+    }
+    
+    /* Grille de solutions */
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .solution-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    
+    .solution-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .solution-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    
+    .badge-startup {
+      background: var(--success);
+      color: white;
+    }
+    
+    .badge-individual {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    .badge-prototype {
+      background: var(--warning);
+      color: white;
+    }
+    
+    .idea-image-container {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+    }
+    
+    .idea-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .solution-card:hover .idea-image {
+      transform: scale(1.05);
+    }
+    
+    .idea-content {
+      padding: 1.5rem;
+    }
+    
+    .idea-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+    
+    .idea-description {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    
+    .idea-author {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .author-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    
+    .author-name {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    
+    .idea-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    
+    .idea-category {
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      background: rgba(108, 52, 131, 0.1);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    .idea-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    .stat i {
+      color: var(--primary);
+    }
+    
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 3rem;
+    }
+    
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .page-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .page-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-secondary);
+      grid-column: 1 / -1;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      color: var(--border);
+      margin-bottom: 1rem;
+    }
+    
+    .empty-state p {
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+      }
+      
+      .search-container {
+        max-width: 100%;
+      }
+      
+      .nav-links {
+        justify-content: center;
+      }
+      
+      .ideas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .explore-hero {
+        padding: 3rem 1rem;
+      }
+      
+      .explore-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+      }
+      
+      .section-title::after {
+        display: none;
+      }
+      
+      .solution-filters {
+        flex-direction: column;
+      }
+      
+      .filter-card {
+        min-width: 100%;
+      }
+      
+      .map-container {
+        height: 300px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1rem;
+      }
+      
+      .header {
+        padding: 1rem;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .idea-stats {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+      }
+      
+      .stat {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="accueil-pinterest.html" class="logo">
+      <img src="images/LINKIDEA-COLOUR.png" alt="LinkIdea">
+    </a>
+    
+    <div class="search-container">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Rechercher des solutions, problèmes..." id="searchInput">
+      </div>
+    </div>
+    
+    <nav class="nav-links">
+      <a href="accueil-pinterest.html" class="nav-link">Découvrir</a>
+      <a href="explorer.html" class="nav-link active">Explorer</a>
+      <a href="communaute.html" class="nav-link">Communauté</a>
+    </nav>
+    
+    <div class="user-actions">
+      <div class="avatar" id="userAvatar" style="display:none; cursor:pointer;"><i class="fas fa-user"></i></div>
+    </div>
+  </header>
+  
+  <div class="explore-hero">
+    <h1>Explorez les solutions innovantes</h1>
+    <p>Découvrez comment les entrepreneurs transforment les problèmes en opportunités</p>
+    
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">5K+</div>
+        <div class="stat-label">Solutions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2K+</div>
+        <div class="stat-label">Entrepreneurs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Catégories</div>
+      </div>
+    </div>
+  </div>
+  
+  <main class="container">
+    <div class="solution-filters">
+      <div class="filter-card">
+        <h3><i class="fas fa-filter"></i> Type de solution</h3>
+        <div class="filter-option">
+          <select class="filter-select" id="typeFilter">
+            <option value="all">Toutes les solutions</option>
+            <option value="startup">Startups</option>
+            <option value="individual">Projets citoyens</option>
+            <option value="prototype">Prototypes</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="filter-card">
+        <h3><i class="fas fa-map-marker-alt"></i> Localisation</h3>
+        <div class="filter-option">
+          <select class="filter-select" id="locationFilter">
+            <option value="all">Partout</option>
+            <option value="region">Ma région</option>
+            <option value="france">France</option>
+            <option value="europe">Europe</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="filter-card">
+        <h3><i class="fas fa-calendar"></i> Trier par</h3>
+        <div class="filter-option">
+          <select class="filter-select" id="sortFilter">
+            <option value="recent">Plus récentes</option>
+            <option value="popular">Plus populaires</option>
+            <option value="votes">Plus de votes</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="filter-card">
+        <h3><i class="fas fa-tags"></i> Catégories</h3>
+        <div class="filter-option">
+          <select class="filter-select" id="categoryFilter">
+            <option value="all">Toutes catégories</option>
+            <option value="ecology">Écologie</option>
+            <option value="mobility">Mobilité</option>
+            <option value="tech">Technologie</option>
+            <option value="health">Santé</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <div class="map-container">
+      <div class="map-placeholder">
+        <i class="fas fa-map"></i>
+        <p>Visualisation des solutions par localisation (bientôt disponible)</p>
+        <button class="btn btn-outline btn-sm">
+          <i class="fas fa-map-marker-alt"></i> Activer la géolocalisation
+        </button>
+      </div>
+    </div>
+    
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="fas fa-star"></i> Solutions vedettes
+      </h2>
+      <a href="#" class="view-all">
+        Voir toutes les solutions <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+    
+    <div class="ideas-grid" id="solutionsGrid">
+      <!-- Les solutions seront injectées ici par JavaScript -->
+    </div>
+    
+    <div class="pagination">
+      <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </main>
+  
+  <script>
+    // --- Affichage avatar ---
+    function setUserAvatar() {
+      const avatar = document.getElementById('userAvatar');
+      let userData = JSON.parse(localStorage.getItem('userData'));
+      
+      if (userData && userData.username) {
+        let initials = userData.username.split(' ').map(w => w[0]).join('').toUpperCase();
+        if (initials.length > 2) initials = initials.slice(0,2);
+        avatar.textContent = initials;
+      } else {
+        avatar.innerHTML = '<i class="fas fa-user"></i>';
+      }
+      
+      avatar.style.display = 'flex';
+    }
+    
+    setUserAvatar();
+    
+    document.getElementById('userAvatar').addEventListener('click', function() {
+      window.location.href = 'espace-personnel.html';
+    });
+    
+    // --- Données des solutions ---
+    const solutions = [
+      {
+        id: 1,
+        title: 'RecyGo',
+        description: 'Application de collecte intelligente des déchets avec système de récompenses pour encourager le recyclage et réduire les déchets dans les villes.',
+        category: 'Écologie',
+        type: 'startup',
+        location: 'france',
+        author: {
+          name: 'Élodie Martin',
+          avatar: 'https://randomuser.me/api/portraits/women/44.jpg'
+        },
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71',
+        votes: 3200,
+        comments: 42,
+        date: '2023-05-15',
+        featured: true
+      },
+      {
+        id: 2,
+        title: 'MobiliShare',
+        description: 'Plateforme de covoiturage intelligent qui optimise les trajets quotidiens en mettant en relation les utilisateurs partageant des itinéraires similaires.',
+        category: 'Mobilité',
+        type: 'startup',
+        location: 'europe',
+        author: {
+          name: 'Marc Dubois',
+          avatar: 'https://randomuser.me/api/portraits/men/32.jpg'
+        },
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab',
+        votes: 1800,
+        comments: 28,
+        date: '2023-04-22',
+        featured: true
+      },
+      {
+        id: 3,
+        title: 'GreenToGo',
+        description: 'Solution de contenants réutilisables pour la restauration à emporter, avec un système de consigne numérique.',
+        category: 'Écologie',
+        type: 'individual',
+        location: 'region',
+        author: {
+          name: 'Sophie Nguyen',
+          avatar: 'https://randomuser.me/api/portraits/women/68.jpg'
+        },
+        image: 'https://images.unsplash.com/photo-1589927986089-35812388d1f4',
+        votes: 950,
+        comments: 15,
+        date: '2023-06-10',
+        featured: false
+      },
+      {
+        id: 4,
+        title: 'HealthTrack',
+        description: 'Application de suivi médical personnel qui agrège les données de santé de différents appareils pour une vue d\'ensemble.',
+        category: 'Santé',
+        type: 'prototype',
+        location: 'france',
+        author: {
+          name: 'Thomas Renault',
+          avatar: 'https://randomuser.me/api/portraits/men/75.jpg'
+        },
+        image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528',
+        votes: 1250,
+        comments: 31,
+        date: '2023-03-18',
+        featured: true
+      },
+      {
+        id: 5,
+        title: 'EduPlay',
+        description: 'Plateforme d\'apprentissage par le jeu pour les enfants, avec des contenus éducatifs adaptatifs.',
+        category: 'Tech',
+        type: 'startup',
+        location: 'europe',
+        author: {
+          name: 'Laura Petit',
+          avatar: 'https://randomuser.me/api/portraits/women/63.jpg'
+        },
+        image: 'https://images.unsplash.com/photo-1596495577886-d920f1fb7238',
+        votes: 2100,
+        comments: 19,
+        date: '2023-05-30',
+        featured: false
+      },
+      {
+        id: 6,
+        title: 'CleanCity',
+        description: 'Initiative citoyenne pour organiser des journées de nettoyage urbain avec suivi des déchets collectés.',
+        category: 'Écologie',
+        type: 'individual',
+        location: 'region',
+        author: {
+          name: 'David Cohen',
+          avatar: 'https://randomuser.me/api/portraits/men/81.jpg'
+        },
+        image: 'https://images.unsplash.com/photo-1526779259212-939e64788e3c',
+        votes: 870,
+        comments: 24,
+        date: '2023-06-05',
+        featured: false
+      }
+    ];
+    
+    // --- Fonctions de rendu ---
+    function renderSolutions(filteredSolutions = solutions) {
+      const grid = document.getElementById('solutionsGrid');
+      
+      if (filteredSolutions.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Aucune solution trouvée</h3>
+            <p>Essayez de modifier vos critères de recherche ou de filtrage</p>
+            <button class="btn btn-outline" onclick="resetFilters()">
+              <i class="fas fa-redo"></i> Réinitialiser les filtres
+            </button>
+          </div>
+        `;
+        return;
+      }
+      
+      grid.innerHTML = '';
+      
+      filteredSolutions.forEach(solution => {
+        const card = document.createElement('div');
+        card.className = 'solution-card';
+        
+        // Déterminer le badge en fonction du type
+        let badgeClass, badgeText;
+        switch(solution.type) {
+          case 'startup':
+            badgeClass = 'badge-startup';
+            badgeText = 'Startup';
+            break;
+          case 'individual':
+            badgeClass = 'badge-individual';
+            badgeText = 'Projet citoyen';
+            break;
+          case 'prototype':
+            badgeClass = 'badge-prototype';
+            badgeText = 'Prototype';
+            break;
+          default:
+            badgeClass = 'badge-startup';
+            badgeText = 'Solution';
+        }
+        
+        card.innerHTML = `
+          <div class="solution-badge ${badgeClass}">${badgeText}</div>
+          <div class="idea-image-container">
+            <img src="${solution.image}" class="idea-image" alt="${solution.title}">
+          </div>
+          <div class="idea-content">
+            <h3 class="idea-title">${solution.title}</h3>
+            <p class="idea-description">${solution.description}</p>
+            
+            <div class="idea-author">
+              <img src="${solution.author.avatar}" class="author-avatar" alt="${solution.author.name}">
+              <span class="author-name">${solution.author.name}</span>
+            </div>
+            
+            <div class="idea-footer">
+              <span class="idea-category">${solution.category}</span>
+              <div class="idea-stats">
+                <span class="stat"><i class="fas fa-heart"></i> ${formatNumber(solution.votes)}</span>
+                <span class="stat"><i class="fas fa-comment"></i> ${solution.comments}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Ajouter un événement de clic pour voir les détails
+        card.addEventListener('click', () => {
+          viewSolutionDetails(solution.id);
+        });
+        
+        grid.appendChild(card);
+      });
+    }
+    
+    function formatNumber(num) {
+      if (num >= 1000) {
+        return (num / 1000).toFixed(1) + 'k';
+      }
+      return num.toString();
+    }
+    
+    function viewSolutionDetails(id) {
+      // Ici, vous pourriez rediriger vers une page de détails ou afficher un modal
+      console.log(`Voir les détails de la solution ${id}`);
+      // window.location.href = `solution-details.html?id=${id}`;
+    }
+    
+    // --- Filtrage des solutions ---
+    function filterSolutions() {
+      const typeFilter = document.getElementById('typeFilter').value;
+      const locationFilter = document.getElementById('locationFilter').value;
+      const sortFilter = document.getElementById('sortFilter').value;
+      const categoryFilter = document.getElementById('categoryFilter').value;
+      const searchValue = document.getElementById('searchInput').value.toLowerCase();
+      
+      let filtered = [...solutions];
+      
+      // Filtre par type
+      if (typeFilter !== 'all') {
+        filtered = filtered.filter(solution => solution.type === typeFilter);
+      }
+      
+      // Filtre par localisation
+      if (locationFilter !== 'all') {
+        filtered = filtered.filter(solution => solution.location === locationFilter);
+      }
+      
+      // Filtre par catégorie
+      if (categoryFilter !== 'all') {
+        filtered = filtered.filter(solution => solution.category.toLowerCase() === categoryFilter);
+      }
+      
+      // Filtre par recherche
+      if (searchValue) {
+        filtered = filtered.filter(solution => 
+          solution.title.toLowerCase().includes(searchValue) ||
+          solution.description.toLowerCase().includes(searchValue) ||
+          solution.category.toLowerCase().includes(searchValue) ||
+          solution.author.name.toLowerCase().includes(searchValue)
+        );
+      }
+      
+      // Tri
+      filtered.sort((a, b) => {
+        if (sortFilter === 'recent') {
+          return new Date(b.date) - new Date(a.date);
+        } else if (sortFilter === 'popular') {
+          return b.votes - a.votes;
+        } else if (sortFilter === 'votes') {
+          return b.votes - a.votes;
+        }
+        return 0;
+      });
+      
+      renderSolutions(filtered);
+    }
+    
+    function resetFilters() {
+      document.getElementById('typeFilter').value = 'all';
+      document.getElementById('locationFilter').value = 'all';
+      document.getElementById('sortFilter').value = 'recent';
+      document.getElementById('categoryFilter').value = 'all';
+      document.getElementById('searchInput').value = '';
+      filterSolutions();
+    }
+    
+    // --- Initialisation ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSolutions();
+      
+      // Écouteurs d'événements pour les filtres
+      document.getElementById('typeFilter').addEventListener('change', filterSolutions);
+      document.getElementById('locationFilter').addEventListener('change', filterSolutions);
+      document.getElementById('sortFilter').addEventListener('change', filterSolutions);
+      document.getElementById('categoryFilter').addEventListener('change', filterSolutions);
+      document.getElementById('searchInput').addEventListener('input', filterSolutions);
+      
+      // Pagination (simplifiée pour l'exemple)
+      document.querySelectorAll('.page-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          // Ici, vous pourriez charger d'autres solutions pour la page sélectionnée
+        });
+      });
+    });
+  </script>
+</body>
+</html>

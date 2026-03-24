@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soumettre un problème - LinkIdea</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c3483;
+      --secondary: #b388ff;
+      --tertiary: #e170ff;
+      --accent: #a29bfe;
+      --pastel: #f6edfa;
+      --indigo: #4b2067;
+      --light: #fff;
+      --dark: #2d133b;
+      --gray: #6d6d6d;
+      --light-gray: #f5f5f5;
+      --card-shadow: 0px 4px 24px rgba(108, 52, 131, 0.08);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--pastel);
+      color: var(--dark);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(108, 52, 131, 0.1);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .logo img {
+      height: 60px;
+      transition: transform 0.3s ease;
+    }
+    
+    .logo:hover img {
+      transform: scale(1.05);
+    }
+    
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.85);
+      border-radius: 14px;
+      padding: 0.5rem 1rem;
+      min-width: 250px;
+      max-width: 500px;
+      flex: 1;
+      box-shadow: 0 4px 18px rgba(108,52,131,0.10), 0 1.5px 6px rgba(108,52,131,0.06);
+      border: 1.5px solid var(--primary);
+      transition: var(--transition);
+    }
+    
+    .search-bar:focus-within {
+      box-shadow: 0 6px 24px rgba(108,52,131,0.18);
+      border: 2px solid var(--tertiary);
+    }
+    
+    .search-bar i {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-right: 0.5rem;
+    }
+    
+    .search-bar input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 0.4rem 0;
+      font-family: inherit;
+      background: transparent;
+      font-size: 1rem;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .avatar:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Main content */
+    .main-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      transition: var(--transition);
+    }
+    
+    .back-link:hover {
+      color: var(--tertiary);
+    }
+    
+    .form-container {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .form-section {
+      flex: 1;
+      min-width: 300px;
+    }
+    
+    .preview-section {
+      flex: 1;
+      min-width: 300px;
+      position: sticky;
+      top: 100px;
+      align-self: flex-start;
+    }
+    
+    .form-card, .preview-card {
+      background: var(--light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+    
+    .form-card:hover, .preview-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 32px rgba(108, 52, 131, 0.15);
+    }
+    
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      border-radius: 3px;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+    
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--light-gray);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: var(--light-gray);
+    }
+    
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(179, 136, 255, 0.3);
+    }
+    
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .char-counter {
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--tertiary));
+      color: var(--light);
+      border: none;
+      border-radius: 50px;
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(108, 52, 131, 0.2);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(108, 52, 131, 0.3);
+      background: linear-gradient(135deg, var(--tertiary), var(--primary));
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    /* Preview card */
+    .preview-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+    }
+    
+    .preview-img i {
+      font-size: 3rem;
+    }
+    
+    .preview-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+      word-break: break-word;
+    }
+    
+    .preview-desc {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      word-break: break-word;
+    }
+    
+    .preview-category {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--light);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    /* Category suggestions */
+    .category-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .category-tag {
+      background: var(--light-gray);
+      color: var(--dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .category-tag:hover {
+      background: var(--primary);
+      color: var(--light);
+    }
+    
+    /* Image upload */
+    .image-upload {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--light-gray);
+      color: var(--dark);
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      width: fit-content;
+    }
+    
+    .upload-btn:hover {
+      background: var(--primary);
+      color: var(--light);
+    }
+    
+    /* Footer */
+    .footer {
+      background: linear-gradient(90deg, var(--indigo), var(--primary));
+      color: var(--light);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .footer-link {
+      color: var(--light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-link:hover {
+      color: var(--secondary);
+    }
+    
+    .copyright {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      
+      .search-bar {
+        width: 100%;
+      }
+      
+      .form-container {
+        flex-direction: column;
+      }
+      
+      .preview-section {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="images/LINKIDEA-COLOUR.png" alt="LinkIdea">
+    </div>
+    
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Rechercher des problèmes ou idées...">
+    </div>
+    
+    <div class="avatar" id="userAvatar"><i class="fas fa-user"></i></div>
+  </header>
+  
+  <div class="main-container">
+    <a href="accueil-pinterest.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Retour à l'accueil
+    </a>
+    
+    <div class="form-container">
+      <section class="form-section">
+        <div class="form-card">
+          <h2 class="section-title">Soumettre un problème</h2>
+          
+          <form id="problemForm">
+            <div class="form-group">
+              <label for="title" class="form-label">Titre du problème*</label>
+              <input type="text" id="title" class="form-input" placeholder="Ex: Gaspillage alimentaire dans les cantines scolaires" required maxlength="80">
+              <div class="char-counter"><span id="titleCounter">0</span>/80 caractères</div>
+            </div>
+            
+            <div class="form-group">
+              <label for="desc" class="form-label">Description détaillée*</label>
+              <textarea id="desc" class="form-textarea" placeholder="Décrivez le problème en détail, son impact et pourquoi il mérite d'être résolu..." required maxlength="300"></textarea>
+              <div class="char-counter"><span id="descCounter">0</span>/300 caractères</div>
+            </div>
+            
+            <div class="form-group">
+              <label for="category" class="form-label">Catégorie*</label>
+              <input type="text" id="category" class="form-input" placeholder="Ex: Écologie, Alimentation, Éducation..." required>
+              <div class="category-suggestions">
+                <div class="category-tag" data-category="Écologie">Écologie</div>
+                <div class="category-tag" data-category="Mobilité">Mobilité</div>
+                <div class="category-tag" data-category="Santé">Santé</div>
+                <div class="category-tag" data-category="Technologie">Technologie</div>
+                <div class="category-tag" data-category="Éducation">Éducation</div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Image illustrative (optionnel)</label>
+              <div class="image-upload">
+                <input type="url" id="imgUrl" class="form-input" placeholder="Coller une URL d'image...">
+                <span>ou</span>
+                <label class="upload-btn">
+                  <i class="fas fa-upload"></i> Téléverser une image
+                  <input type="file" id="imgUpload" accept="image/*" style="display: none;">
+                </label>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-paper-plane"></i> Publier le problème
+            </button>
+          </form>
+        </div>
+      </section>
+      
+      <section class="preview-section">
+        <div class="preview-card">
+          <h3 class="section-title">Aperçu</h3>
+          
+          <div class="preview-img" id="previewImg">
+            <i class="fas fa-image"></i>
+          </div>
+          
+          <h4 class="preview-title" id="previewTitle">Titre du problème</h4>
+          <p class="preview-desc" id="previewDesc">La description du problème apparaîtra ici.</p>
+          <span class="preview-category" id="previewCategory">Catégorie</span>
+          
+          <div class="mt-6 pt-4 border-t border-gray-100 text-sm text-gray-500">
+            <p><i class="fas fa-info-circle mr-2"></i> Votre problème sera visible par toute la communauté après modération.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="accueil-pinterest.html" class="footer-link">Accueil</a>
+      <a href="#" class="footer-link">À propos</a>
+      <a href="#" class="footer-link">Contact</a>
+      <a href="#" class="footer-link">Mentions légales</a>
+    </div>
+    <div class="copyright">© 2024 LinkIdea - Tous droits réservés</div>
+  </footer>
+
+  <script>
+    // --- Affichage avatar ---
+    function setUserAvatar() {
+      const avatar = document.getElementById('userAvatar');
+      let userData = JSON.parse(localStorage.getItem('userData'));
+      if (userData && userData.username) {
+        let initials = userData.username.split(' ').map(w => w[0]).join('').toUpperCase();
+        if (initials.length > 2) initials = initials.slice(0,2);
+        avatar.textContent = initials;
+      } else {
+        avatar.innerHTML = '<i class="fas fa-user"></i>';
+      }
+    }
+    
+    setUserAvatar();
+    
+    document.getElementById('userAvatar').addEventListener('click', function() {
+      window.location.href = 'espace-personnel.html';
+    });
+    
+    // --- Live preview ---
+    const titleInput = document.getElementById('title');
+    const descInput = document.getElementById('desc');
+    const categoryInput = document.getElementById('category');
+    const imgUrlInput = document.getElementById('imgUrl');
+    const imgUploadInput = document.getElementById('imgUpload');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewDesc = document.getElementById('previewDesc');
+    const previewCategory = document.getElementById('previewCategory');
+    const previewImg = document.getElementById('previewImg');
+    
+    // Character counters
+    const titleCounter = document.getElementById('titleCounter');
+    const descCounter = document.getElementById('descCounter');
+    
+    titleInput.addEventListener('input', updatePreview);
+    descInput.addEventListener('input', updatePreview);
+    categoryInput.addEventListener('input', updatePreview);
+    imgUrlInput.addEventListener('input', updatePreview);
+    imgUploadInput.addEventListener('change', handleImageUpload);
+    
+    // Category suggestions
+    document.querySelectorAll('.category-tag').forEach(tag => {
+      tag.addEventListener('click', function() {
+        categoryInput.value = this.getAttribute('data-category');
+        updatePreview();
+      });
+    });
+    
+    function updatePreview() {
+      // Update title
+      previewTitle.textContent = titleInput.value || 'Titre du problème';
+      titleCounter.textContent = titleInput.value.length;
+      
+      // Update description
+      previewDesc.textContent = descInput.value || 'La description du problème apparaîtra ici.';
+      descCounter.textContent = descInput.value.length;
+      
+      // Update category
+      previewCategory.textContent = categoryInput.value || 'Catégorie';
+      
+      // Update image from URL
+      if (imgUrlInput.value) {
+        previewImg.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = imgUrlInput.value;
+        img.alt = 'Image du problème';
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = 'var(--radius-md)';
+        previewImg.appendChild(img);
+      } else if (!imgUploadInput.files[0]) {
+        previewImg.innerHTML = '<i class="fas fa-image"></i>';
+      }
+    }
+    
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      if (!file.type.match('image.*')) {
+        alert('Veuillez sélectionner une image valide (JPEG, PNG, etc.)');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        previewImg.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = event.target.result;
+        img.alt = 'Image téléversée';
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = 'var(--radius-md)';
+        previewImg.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+      
+      // Clear URL input
+      imgUrlInput.value = '';
+    }
+    
+    // Form submission
+    document.getElementById('problemForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Validation
+      if (!titleInput.value.trim()) {
+        showToast('Veuillez saisir un titre pour votre problème', 'error');
+        titleInput.focus();
+        return;
+      }
+      
+      if (!descInput.value.trim()) {
+        showToast('Veuillez décrire votre problème', 'error');
+        descInput.focus();
+        return;
+      }
+      
+      if (!categoryInput.value.trim()) {
+        showToast('Veuillez sélectionner une catégorie', 'error');
+        categoryInput.focus();
+        return;
+      }
+      
+      // Create problem object
+      const problem = {
+        id: Date.now(),
+        title: titleInput.value.trim(),
+        desc: descInput.value.trim(),
+        category: categoryInput.value.trim(),
+        img: imgUrlInput.value.trim() || (imgUploadInput.files[0] ? URL.createObjectURL(imgUploadInput.files[0]) : ''),
+        author: JSON.parse(localStorage.getItem('userData'))?.username || 'Anonyme',
+        date: new Date().toISOString(),
+        votes: 0,
+        comments: 0,
+        status: 'pending'
+      };
+      
+      // Save to localStorage (simulated)
+      const problems = JSON.parse(localStorage.getItem('problems')) || [];
+      problems.push(problem);
+      localStorage.setItem('problems', JSON.stringify(problems));
+
+      // Ajout dans localStorage.ideas pour affichage sur la page d'accueil
+      const ideas = JSON.parse(localStorage.getItem('ideas')) || [];
+      // Adapter la structure pour correspondre à la page d'accueil
+      const idea = {
+        id: problem.id,
+        img: problem.img || 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+        title: problem.title,
+        desc: problem.desc,
+        votes: 0,
+        category: problem.category,
+        author: problem.author,
+        date: "à l'instant"
+      };
+      ideas.push(idea);
+      localStorage.setItem('ideas', JSON.stringify(ideas));
+      
+      // Success message
+      showToast('Votre problème a été soumis avec succès !', 'success');
+      
+      // Reset form
+      this.reset();
+      updatePreview();
+      
+      // Redirect after delay
+      setTimeout(() => {
+        window.location.href = 'accueil-pinterest.html';
+      }, 2000);
+    });
+    
+    // Toast notification
+    function showToast(message, type) {
+      const toast = document.createElement('div');
+      toast.className = `fixed top-6 right-6 px-6 py-3 rounded-lg shadow-lg text-white font-medium flex items-center gap-2 z-50 ${
+        type === 'error' ? 'bg-red-500' : 'bg-green-500'
+      }`;
+      
+      const icon = type === 'error' ? 'exclamation-circle' : 'check-circle';
+      toast.innerHTML = `
+        <i class="fas fa-${icon}"></i>
+        <span>${message}</span>
+      `;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-x-6', 'transition-all', 'duration-300');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+    
+    // Initialize
+    updatePreview();
+  </script>
+</body>
+</html>
